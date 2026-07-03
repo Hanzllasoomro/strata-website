@@ -1,0 +1,70 @@
+/* ==========================================================================
+   STRATA — ANIMATIONS
+   ========================================================================== */
+
+/* ---------- Scroll reveal ---------- */
+.reveal-up{
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal-up.in-view{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes gradientShift{
+  0%,100%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+}
+
+@keyframes float{
+  0%, 100%{ transform: translateY(0) translateX(0); }
+  50%{ transform: translateY(30px) translateX(20px); }
+}
+
+@keyframes floatSmall{
+  0%, 100%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+}
+
+@keyframes pulseDot{
+  0%{ box-shadow: 0 0 0 0 rgba(52,211,153,.55); }
+  70%{ box-shadow: 0 0 0 8px rgba(52,211,153,0); }
+  100%{ box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+}
+
+@keyframes scrollDown{
+  0%{ transform: translateY(0); opacity: 1; }
+  70%{ opacity: 0; }
+  100%{ transform: translateY(14px); opacity: 0; }
+}
+
+@keyframes growBar{
+  from{ width: 0; }
+  to{ width: var(--w); }
+}
+
+@keyframes loaderFill{
+  0%{ transform: translateX(-100%); }
+  100%{ transform: translateX(100%); }
+}
+
+@keyframes spinSlow{
+  from{ transform: rotate(0deg); }
+  to{ transform: rotate(360deg); }
+}
+
+/* Typing cursor for hero word rotator */
+.typing-cursor::after{
+  content: "|";
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  color: var(--primary);
+}
+@keyframes blink{
+  50%{ opacity: 0; }
+}

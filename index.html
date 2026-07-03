@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strata — Observability for every layer of your stack</title>
+<meta name="description" content="Strata gives engineering teams a single, real-time view into ingestion, transformation, and storage — so incidents surface before customers do.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-mark">
+    <span class="loader-layer"></span>
+    <span class="loader-layer"></span>
+    <span class="loader-layer"></span>
+  </div>
+</div>
+
+<!-- ============ SCROLL PROGRESS BAR ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ ANNOUNCEMENT BAR ============ -->
+<div class="announcement" id="announcement">
+  <p><strong>Strata 2.4</strong> is here — cross-region lineage tracing is now live. <a href="#faq">See what's new →</a></p>
+  <button class="announcement-close" id="announcementClose" aria-label="Dismiss announcement">&times;</button>
+</div>
+
+<!-- ============ HEADER / NAVIGATION ============ -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar" aria-label="Primary">
+    <a href="#home" class="logo" aria-label="Strata home">
+      <span class="logo-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      Strata
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" data-nav>Home</a></li>
+      <li><a href="#about" class="nav-link" data-nav>About</a></li>
+      <li><a href="#services" class="nav-link" data-nav>Platform</a></li>
+      <li><a href="#portfolio" class="nav-link" data-nav>Case Studies</a></li>
+      <li><a href="#pricing" class="nav-link" data-nav>Pricing</a></li>
+      <li><a href="#testimonials" class="nav-link" data-nav>Testimonials</a></li>
+      <li><a href="#faq" class="nav-link" data-nav>FAQ</a></li>
+      <li><a href="#contact" class="nav-link" data-nav>Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light theme" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-primary btn-sm">Start free trial</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-strata" aria-hidden="true">
+      <span class="strata-band band-1"></span>
+      <span class="strata-band band-2"></span>
+      <span class="strata-band band-3"></span>
+      <span class="strata-band band-4"></span>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy reveal-up">
+        <p class="eyebrow">Data observability</p>
+        <h1 class="hero-title">
+          See every layer of your <span class="gradient-text" id="typedWord">ingestion</span> pipeline
+        </h1>
+        <p class="hero-sub">Strata gives engineering teams one real-time view into ingestion, transformation, storage and serving — so incidents surface before your customers ever notice.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Start free trial</a>
+          <a href="#services" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8Z" fill="currentColor" stroke="none"/></svg>
+            Watch the platform
+          </a>
+        </div>
+        <div class="hero-meta">
+          <div class="avatars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p>Trusted by 400+ engineering teams tracing 2.1B events / day</p>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal-up" style="--delay:120ms">
+        <div class="core-sample" role="img" aria-label="Live view of Strata's layered data pipeline monitor">
+          <div class="core-sample-header">
+            <span class="dot dot-a"></span><span class="dot dot-b"></span><span class="dot dot-c"></span>
+            <span class="core-sample-title">pipeline / prod-us-east</span>
+          </div>
+          <ul class="core-layers">
+            <li class="core-layer" style="--i:0"><span class="layer-label">Ingestion</span><span class="layer-value">142ms</span><span class="layer-bar" style="--w:82%"></span></li>
+            <li class="core-layer" style="--i:1"><span class="layer-label">Transform</span><span class="layer-value">98ms</span><span class="layer-bar" style="--w:64%"></span></li>
+            <li class="core-layer" style="--i:2"><span class="layer-label">Storage</span><span class="layer-value">211ms</span><span class="layer-bar" style="--w:91%"></span></li>
+            <li class="core-layer" style="--i:3"><span class="layer-label">Serving</span><span class="layer-value">37ms</span><span class="layer-bar" style="--w:41%"></span></li>
+          </ul>
+        </div>
+        <div class="floating-card card-uptime">
+          <span class="pulse-dot"></span> 99.98% uptime
+        </div>
+        <div class="floating-card card-alert">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          Anomaly resolved in 4m
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-indicator" href="#trusted" aria-label="Scroll to next section">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ============ TRUSTED COMPANIES ============ -->
+  <section class="trusted" id="trusted">
+    <div class="container">
+      <p class="trusted-label">Powering data teams at</p>
+      <div class="logo-cloud" aria-label="Companies that trust Strata">
+        <span class="logo-item">Northwind</span>
+        <span class="logo-item">Halcyon</span>
+        <span class="logo-item">Umbra Labs</span>
+        <span class="logo-item">Kestrel</span>
+        <span class="logo-item">Fenwick&amp;Co</span>
+        <span class="logo-item">Voss Systems</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <p class="eyebrow">Why teams switch to Strata</p>
+        <h2>Built for the layer you're debugging <span class="text-accent">right now</span></h2>
+        <p class="section-sub">Every feature maps to a real layer of the stack — no generic dashboards, no guesswork.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="feature-card reveal-up">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Layer-by-layer tracing</h3>
+          <p>Follow a single event from ingestion to serving with full lineage, latency, and schema diffs at every hop.</p>
+        </article>
+        <article class="feature-card reveal-up" style="--delay:80ms">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+          </div>
+          <h3>Sub-second alerting</h3>
+          <p>Anomaly detection tuned per-layer, so a slow join doesn't get buried under noisy infra alerts.</p>
+        </article>
+        <article class="feature-card reveal-up" style="--delay:160ms">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </div>
+          <h3>Schema-aware diffs</h3>
+          <p>Catch breaking schema changes before they hit storage, with automatic upstream/downstream impact maps.</p>
+        </article>
+        <article class="feature-card reveal-up" style="--delay:240ms">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V6a2 2 0 0 1 2-2h9l5 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 4v5h5"/></svg>
+          </div>
+          <h3>Cost per layer</h3>
+          <p>See exactly which layer is burning budget, broken down by pipeline, team, and environment.</p>
+        </article>
+        <article class="feature-card reveal-up" style="--delay:320ms">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>Historical replay</h3>
+          <p>Rewind any incident and step through it layer by layer, exactly as it unfolded in production.</p>
+        </article>
+        <article class="feature-card reveal-up" style="--delay:400ms">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Team-scoped access</h3>
+          <p>Every team sees only the layers they own, with shared read access for cross-functional debugging.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about section" id="about">
+    <div class="container about-grid">
+      <div class="about-image reveal-up">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=60" alt="Engineers reviewing a live systems dashboard on a large monitor" loading="lazy" width="900" height="700">
+        <div class="about-badge">
+          <strong>6 yrs</strong>
+          <span>in production at scale</span>
+        </div>
+      </div>
+
+      <div class="about-copy reveal-up" style="--delay:100ms">
+        <p class="eyebrow">About Strata</p>
+        <h2>We built the tool we wished we had at 3&nbsp;a.m.</h2>
+        <p>Strata started inside a data platform team that spent more time guessing which layer broke than fixing it. So we built a single pane that treats a pipeline like what it actually is: layers stacked on layers, each with its own failure modes.</p>
+
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-number" data-count="400">0</span><span class="stat-suffix">+</span>
+            <p>Engineering teams</p>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="2100">0</span><span class="stat-suffix">M</span>
+            <p>Events traced daily</p>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="99">0</span><span class="stat-suffix">.98%</span>
+            <p>Platform uptime</p>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="18">0</span><span class="stat-suffix">min</span>
+            <p>Median time to resolve</p>
+          </div>
+        </div>
+
+        <div class="mission-vision">
+          <div>
+            <h4>Mission</h4>
+            <p>Give every engineer instant, layer-level clarity into the systems they're responsible for.</p>
+          </div>
+          <div>
+            <h4>Vision</h4>
+            <p>A world where "which layer broke" is answered in seconds, not stand-ups.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES / PLATFORM ============ -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <p class="eyebrow">Platform</p>
+        <h2>One platform, four layers</h2>
+        <p class="section-sub">Adopt one layer or all four — Strata slots into pipelines you already run.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="service-card reveal-up">
+          <span class="service-index">01</span>
+          <h3>Ingestion Monitoring</h3>
+          <p>Track throughput, backpressure, and dropped events across every source connector in real time.</p>
+          <a href="#contact" class="card-link">Explore layer <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-card reveal-up" style="--delay:80ms">
+          <span class="service-index">02</span>
+          <h3>Transform Tracing</h3>
+          <p>Visualize every transformation step, with row-level diffs when output doesn't match expectation.</p>
+          <a href="#contact" class="card-link">Explore layer <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-card reveal-up" style="--delay:160ms">
+          <span class="service-index">03</span>
+          <h3>Storage Health</h3>
+          <p>Catch partition skew, replication lag, and slow queries before they cascade downstream.</p>
+          <a href="#contact" class="card-link">Explore layer <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-card reveal-up" style="--delay:240ms">
+          <span class="service-index">04</span>
+          <h3>Serving Insights</h3>
+          <p>See exactly what your API and BI layer are serving, and how fresh that data really is.</p>
+          <a href="#contact" class="card-link">Explore layer <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PORTFOLIO / CASE STUDIES ============ -->
+  <section class="portfolio section" id="portfolio">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <p class="eyebrow">Case studies</p>
+        <h2>Layers, unstuck</h2>
+        <p class="section-sub">A few of the incidents our customers found in minutes instead of hours.</p>
+      </div>
+
+      <div class="filter-bar reveal-up" role="tablist" aria-label="Filter case studies">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="ingestion" role="tab" aria-selected="false">Ingestion</button>
+        <button class="filter-btn" data-filter="storage" role="tab" aria-selected="false">Storage</button>
+        <button class="filter-btn" data-filter="cost" role="tab" aria-selected="false">Cost</button>
+      </div>
+
+      <div class="grid grid-3 portfolio-grid" id="portfolioGrid">
+        <article class="portfolio-card" data-category="ingestion">
+          <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=700&q=60" alt="Server rack representing an ingestion pipeline" loading="lazy" width="700" height="500">
+          <div class="portfolio-card-body">
+            <span class="tag">Ingestion</span>
+            <h3>Halcyon cut ingestion lag 71%</h3>
+            <p>Found a misconfigured connector retry loop within an hour of onboarding.</p>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="storage">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=60" alt="Data center storage aisle" loading="lazy" width="700" height="500">
+          <div class="portfolio-card-body">
+            <span class="tag">Storage</span>
+            <h3>Kestrel resolved partition skew before launch</h3>
+            <p>Strata flagged an uneven shard key two days before a major product launch.</p>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="cost">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=60" alt="Team reviewing cost dashboards" loading="lazy" width="700" height="500">
+          <div class="portfolio-card-body">
+            <span class="tag">Cost</span>
+            <h3>Voss Systems saved $38k/mo</h3>
+            <p>Cost-per-layer view surfaced a redundant transform job running nightly.</p>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="ingestion">
+          <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=700&q=60" alt="Engineer monitoring event stream" loading="lazy" width="700" height="500">
+          <div class="portfolio-card-body">
+            <span class="tag">Ingestion</span>
+            <h3>Fenwick&amp;Co stopped silent data loss</h3>
+            <p>Dropped-event alerting caught a schema mismatch other tools missed entirely.</p>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="storage">
+          <img src="https://images.unsplash.com/photo-1590650046871-92c887180603?auto=format&fit=crop&w=700&q=60" alt="Database replication diagram on screen" loading="lazy" width="700" height="500">
+          <div class="portfolio-card-body">
+            <span class="tag">Storage</span>
+            <h3>Northwind fixed replication lag</h3>
+            <p>Root-caused a 40-minute lag spike to a single slow follower node.</p>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="cost">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=60" alt="Finance and engineering team meeting" loading="lazy" width="700" height="500">
+          <div class="portfolio-card-body">
+            <span class="tag">Cost</span>
+            <h3>Umbra Labs rightsized their warehouse</h3>
+            <p>Layer-level cost data justified a 30% compute downgrade with zero risk.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="process section" id="process">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <p class="eyebrow">Onboarding</p>
+        <h2>Live in one sprint, not one quarter</h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-step reveal-up">
+          <span class="timeline-num">01</span>
+          <div>
+            <h3>Connect your sources</h3>
+            <p>Point Strata at your ingestion layer with a read-only connector — no pipeline changes required.</p>
+          </div>
+        </li>
+        <li class="timeline-step reveal-up" style="--delay:100ms">
+          <span class="timeline-num">02</span>
+          <div>
+            <h3>Map your layers</h3>
+            <p>We auto-detect transform and storage boundaries, then let you confirm ownership per team.</p>
+          </div>
+        </li>
+        <li class="timeline-step reveal-up" style="--delay:200ms">
+          <span class="timeline-num">03</span>
+          <div>
+            <h3>Tune alert thresholds</h3>
+            <p>Start from sane per-layer defaults, then adjust sensitivity as you learn your system's baseline.</p>
+          </div>
+        </li>
+        <li class="timeline-step reveal-up" style="--delay:300ms">
+          <span class="timeline-num">04</span>
+          <div>
+            <h3>Go live</h3>
+            <p>Full lineage, alerting, and cost visibility across every layer — typically within five business days.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="pricing section" id="pricing">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <p class="eyebrow">Pricing</p>
+        <h2>Priced by layer, not by seat</h2>
+        <p class="section-sub">Add engineers freely — you only pay for the layers you monitor.</p>
+      </div>
+
+      <div class="grid grid-3 pricing-grid">
+        <article class="price-card reveal-up">
+          <h3>Starter</h3>
+          <p class="price-desc">For a single pipeline finding its footing.</p>
+          <p class="price"><span class="price-amount">$0</span><span class="price-period">/mo</span></p>
+          <ul class="price-features">
+            <li>1 pipeline, 1 layer</li>
+            <li>7-day event history</li>
+            <li>Email alerts</li>
+            <li>Community support</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-block">Start free</a>
+        </article>
+
+        <article class="price-card price-featured reveal-up" style="--delay:80ms">
+          <span class="price-badge">Most popular</span>
+          <h3>Growth</h3>
+          <p class="price-desc">For teams running production pipelines.</p>
+          <p class="price"><span class="price-amount">$249</span><span class="price-period">/mo</span></p>
+          <ul class="price-features">
+            <li>Unlimited pipelines, 3 layers</li>
+            <li>90-day event history</li>
+            <li>Sub-second alerting</li>
+            <li>Slack &amp; PagerDuty integration</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary btn-block">Start free trial</a>
+        </article>
+
+        <article class="price-card reveal-up" style="--delay:160ms">
+          <h3>Enterprise</h3>
+          <p class="price-desc">For orgs monitoring every layer, everywhere.</p>
+          <p class="price"><span class="price-amount">Custom</span></p>
+          <ul class="price-features">
+            <li>All four layers, unlimited pipelines</li>
+            <li>Unlimited event history</li>
+            <li>Custom SLAs &amp; SSO</li>
+            <li>Dedicated solutions engineer</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-block">Talk to sales</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <p class="eyebrow">Testimonials</p>
+        <h2>What engineering leads are saying</h2>
+      </div>
+
+      <div class="testimonial-slider reveal-up">
+        <div class="testimonial-track" id="testimonialTrack">
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"We went from three dashboards and a Slack thread to one screen that tells us exactly which layer is degrading. Onboarding took an afternoon."</p>
+            <div class="testimonial-person">
+              <img src="https://i.pravatar.cc/80?img=12" alt="" loading="lazy" width="48" height="48">
+              <div><strong>Dana Whitfield</strong><span>Staff Engineer, Halcyon</span></div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"The cost-per-layer view alone paid for the subscription in the first month. It's rare that observability tooling saves money instead of just spending it."</p>
+            <div class="testimonial-person">
+              <img src="https://i.pravatar.cc/80?img=32" alt="" loading="lazy" width="48" height="48">
+              <div><strong>Marcus Idowu</strong><span>Platform Lead, Voss Systems</span></div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Historical replay changed how we run postmortems. We can step through an incident layer by layer instead of reconstructing it from logs."</p>
+            <div class="testimonial-person">
+              <img src="https://i.pravatar.cc/80?img=47" alt="" loading="lazy" width="48" height="48">
+              <div><strong>Priya Raman</strong><span>Director of Engineering, Kestrel</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="sliderPrev" aria-label="Previous testimonial">‹</button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-btn" id="sliderNext" aria-label="Next testimonial">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq section" id="faq">
+    <div class="container faq-grid">
+      <div class="section-head reveal-up faq-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered</h2>
+        <p class="section-sub">Can't find what you're after? <a href="#contact">Reach the team →</a></p>
+      </div>
+
+      <div class="accordion reveal-up" id="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            Does Strata require changes to our pipeline?
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p>No. Strata connects as a read-only observer at each layer, so it never sits in the critical path of your data.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            Which sources and warehouses do you support?
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p>Kafka, Kinesis, and Pub/Sub for ingestion; dbt and Spark for transforms; Snowflake, BigQuery, Postgres and S3 for storage — with more connectors added monthly.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            Can different teams see different layers?
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p>Yes. Access is scoped per layer and per pipeline, with shared read-only views for cross-team debugging sessions.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            What happens after the free trial?
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p>You can downgrade to Starter at any time — your historical traces are retained for 30 days either way.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            Is there a self-hosted option?
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p>Enterprise plans support a self-hosted collector that keeps raw event data inside your own VPC.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-copy reveal-up">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's map your layers</h2>
+        <p class="section-sub">Tell us about your stack and we'll show you Strata running against a pipeline like yours.</p>
+
+        <ul class="contact-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
+            hello@strata.io
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            +92 (310) 6387577
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Jacobabad, Pakistan
+          </li>
+        </ul>
+
+        <div class="social-icons" aria-label="Social media links">
+          <a href="https://x.com/HanzllaSoomro" aria-label="Strata on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h3l-7.5 8.6L22 22h-6.8l-5.3-6.9L4 22H1l8-9.2L2 2h6.9l4.8 6.3L18 2Z"/></svg></a>
+          <a href="https://www.linkedin.com/in/hanzlla-soomro-85a258211/" aria-label="Strata on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.9-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8h-4V9Z"/></svg></a>
+          <a href="https://github.com/Hanzllasoomro" aria-label="Strata on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.2-.5-1.3.1-2.8 0 0 .9-.3 2.9 1a10 10 0 0 1 5.2 0c2-1.3 2.9-1 2.9-1 .6 1.5.2 2.6.1 2.8a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 2v2.9c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal-up" id="contactForm" style="--delay:100ms" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+            <span class="form-error" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <span class="form-error" id="emailError"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" autocomplete="organization">
+        </div>
+        <div class="form-group">
+          <label for="message">What are you hoping to monitor?</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <span class="form-error" id="messageError"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <span class="btn-label">Send message</span>
+        </button>
+        <p class="form-success" id="formSuccess" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="container">
+      <div class="map-placeholder reveal-up" role="img" aria-label="Map placeholder showing Strata's Jacobabad office location">
+        <div class="map-pin"></div>
+        <span>Jacobabad, Pakistan — map preview</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="newsletter">
+    <div class="container newsletter-inner reveal-up">
+      <div>
+        <h2>One layer, once a month.</h2>
+        <p>A short, honest email about pipeline failures we've seen and how teams caught them.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input type="email" id="newsletterEmail" placeholder="you@company.com" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        Strata
+      </a>
+      <p>Observability for every layer of your data pipeline.</p>
+      <div class="social-icons">
+        <a href="https://x.com/HanzllaSoomro" aria-label="Strata on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h3l-7.5 8.6L22 22h-6.8l-5.3-6.9L4 22H1l8-9.2L2 2h6.9l4.8 6.3L18 2Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/hanzlla-soomro-85a258211/" aria-label="Strata on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.9-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8h-4V9Z"/></svg></a>
+        <a href="https://github.com/Hanzllasoomro" aria-label="Strata on GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.2-.5-1.3.1-2.8 0 0 .9-.3 2.9 1a10 10 0 0 1 5.2 0c2-1.3 2.9-1 2.9-1 .6 1.5.2 2.6.1 2.8a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 2v2.9c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#services">Platform</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#portfolio">Case studies</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Customers</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">API reference</a></li>
+        <li><a href="#">Status page</a></li>
+        <li><a href="#">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Security</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; <span id="year"></span> Strata Labs, Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
